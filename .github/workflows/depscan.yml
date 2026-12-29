@@ -1,4 +1,5 @@
 name: Depscan
+
 on: push
 env:
   CI: 'true'
@@ -7,26 +8,26 @@ env:
   LANG: en_US.UTF-8
 
 permissions:
-  contents: read # to fetch code (actions/checkout)
+  contents: read
 
 jobs:
   dependecy-scanner:
     name: Scan dependencies for vulnerabilities
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout source code
-      uses: actions/checkout@v5
-      with:
-        fetch-depth: 10
-        persist-credentials: false
+      - name: Checkout source code
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 10
+          persist-credentials: false
 
-    - name: Checkout bypy
-      uses: actions/checkout@v5
-      with:
-        fetch-depth: 1
-        persist-credentials: false
-        repository: kovidgoyal/bypy
-        path: bypy-src
+      - name: Checkout bypy
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          repository: kovidgoyal/bypy
+          path: bypy-src
 
-    - name: Check dependencies
-      run: python setup/unix-ci.py check-dependencies
+      - name: Check dependencies
+        run: python setup/unix-ci.py check-dependencies
